@@ -8,36 +8,71 @@ export function Navbar() {
     const { totalQuantity } = useCart();
 
   return (
-    <nav className='primary-nav'>
-      <NavLink to='/' className={'brand'}>
-        Thrift Goods
-      </NavLink>
-      <NavLink to='/' className={'nav-link'}>
-        Home
-      </NavLink>
-
-      <NavLink to='/about' className={'nav-link'}>
-        About
-      </NavLink>
-
-      <NavLink to='/products' className={'nav-link'}>
-        Products
-      </NavLink>
-
-      <NavLink to='/profile' className={'nav-link'}>
-        Profile
-      </NavLink>
-        {
-            !auth.user && (
-      <NavLink to='/login' className={'nav-link'}>
-        Login
-      </NavLink>)
-        }
-
-      <NavLink to='/cart' className={'cart-button'}>
-        Cart
-        {totalQuantity > 0 && <span className='cart-badge'>{totalQuantity}</span>}
-      </NavLink>
+    <nav className="navbar navbar-expand-lg bg-primary navbar-dark">
+      <div className="container-fluid">
+        <NavLink to="/" className="navbar-brand">
+          Thrift Goods
+        </NavLink>
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNavDropdown"
+          aria-controls="navbarNavDropdown"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
+        <div className="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul className="navbar-nav me-auto mb-2 mb-lg-0">
+            <li className="nav-item">
+              <NavLink to="/" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                Home
+              </NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink to="/about" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                About
+              </NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink to="/products" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                Products
+              </NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink to="/profile" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                Profile
+              </NavLink>
+            </li>
+          </ul>
+          <ul className="navbar-nav align-items-center">
+            {!auth.user && (
+              <li className="nav-item">
+                <NavLink to="/login" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                  Login
+                </NavLink>
+              </li>
+            )}
+            {auth.user && (
+              <li className="nav-item">
+                <button type="button" className="btn btn-outline-light me-3" onClick={auth.logout}>
+                  Logout
+                </button>
+              </li>
+            )}
+            <li className="nav-item">
+              <NavLink to="/cart" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                Cart
+                {totalQuantity > 0 && (
+                  <span className="badge bg-light text-primary ms-2">{totalQuantity}</span>
+                )}
+              </NavLink>
+            </li>
+          </ul>
+        </div>
+      </div>
     </nav>
   );
 }
