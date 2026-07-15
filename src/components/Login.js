@@ -1,27 +1,44 @@
-import React from "react";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "./auth";
 
-export const Login = () =>{
-    const [user,setUser] = useState('');
-    const auth = useAuth()
-    const navigate = useNavigate()
+export const Login = () => {
+    const [user, setUser] = useState('');
+    const auth = useAuth();
+    const navigate = useNavigate();
+    const location = useLocation();
 
-    const handleLogin = () =>{
-        auth.login(user)
-        navigate('/')
-    }
+    const redirectPath = location.state?.path || '/profile';
 
-    return(
-        <div>
-            <label>
-                Username: <input type="text" onChange={e => setUser(e.target.value)}/>
-            </label>
-            <button onClick={handleLogin}>Login</button>
+    const handleLogin = (event) => {
+        event.preventDefault();
+
+        if (!user.trim()) {
+            return;
+        }
+
+        auth.login(user.trim());
+        navigate(redirectPath, { replace: true });
+    };
+
+    return (
+        <div className="login-page">
+            <form className="login-card" onSubmit={handleLogin}>
+                <h2>Welcome back</h2>
+                <p>Sign in to access your profile.</p>
+                <label className="login-field">
+                    <span>Username</span>
+                    <input
+                        type="text"
+                        value={user}
+                        onChange={(e) => setUser(e.target.value)}
+                        placeholder="Enter your username"
+                    />
+                </label>
+                <button type="submit">Login</button>
+            </form>
         </div>
-    )
-
-}
+    );
+};
 
 export default Login;
