@@ -1,12 +1,17 @@
 import { NavLink } from 'react-router-dom';
 import { useAuth } from './auth';
+import { useCart } from '../context/CartContext';
 
 export function Navbar() {
 
     const auth = useAuth();
+    const { totalQuantity } = useCart();
 
   return (
     <nav className='primary-nav'>
+      <NavLink to='/' className={'brand'}>
+        Thrift Goods
+      </NavLink>
       <NavLink to='/' className={'nav-link'}>
         Home
       </NavLink>
@@ -29,8 +34,10 @@ export function Navbar() {
       </NavLink>)
         }
 
-
-      
+      <NavLink to='/cart' className={'cart-button'}>
+        Cart
+        {totalQuantity > 0 && <span className='cart-badge'>{totalQuantity}</span>}
+      </NavLink>
     </nav>
   );
 }
