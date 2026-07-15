@@ -1,11 +1,24 @@
 import { NavLink } from 'react-router-dom';
 import { useAuth } from './auth';
 import { useCart } from '../context/CartContext';
+import { useEffect, useRef, useState } from 'react';
 
 export function Navbar() {
 
     const auth = useAuth();
     const { totalQuantity } = useCart();
+    const [pulse, setPulse] = useState(false);
+    const prevQuantity = useRef(totalQuantity);
+
+    useEffect(() => {
+        if (totalQuantity > prevQuantity.current) {
+            setPulse(true);
+            const timeout = setTimeout(() => setPulse(false), 500);
+            prevQuantity.current = totalQuantity;
+            return () => clearTimeout(timeout);
+        }
+        prevQuantity.current = totalQuantity;
+    }, [totalQuantity]);
 
   return (
     <nav className='primary-nav'>
@@ -34,7 +47,7 @@ export function Navbar() {
       </NavLink>)
         }
 
-      <NavLink to='/cart' className={'cart-button'}>
+      <NavLink to='/cart' className={`cart-button${pulse ? ' cart-pulse' : ''}`}>
         Cart
         {totalQuantity > 0 && <span className='cart-badge'>{totalQuantity}</span>}
       </NavLink>
