@@ -34,6 +34,8 @@ export const Login = () => {
                         onChange={(e) => setUser(e.target.value)}
                         placeholder="Enter your username"
                     />
+                    <span>Password</span>
+                    <input type="password" placeholder="Enter your password" />
                 </label>
                 <button type="submit">Login</button>
             </form>
